@@ -354,6 +354,8 @@ c301642f54815ee04ef5ab9f51dd63e4  SCALING_B_InterDigital_1.bit
 c4b9d94df3afa92008aad37398ee5741  SDH_A_Dolby_2.bit
 d3fbdf6d2e7873aade2b4dcc00d59692  SLICES_A_HUAWEI_3.bit
 37ac855d34621ace68384c0fd87f8947  SMVD_A_HUAWEI_2.bit
+54f2f1769ef87fcfa1989ee8b5ecb893  SPATSCAL444_A_Qualcomm_2.bit
+48fec497bbef1757a21096feda8cb71e  SPATSCAL_A_Qualcomm_3.bit
 bf74179530bf7e837ae3ebaf82079d2c  SPS_A_Bytedance_1.bit
 301ec80d334d4b5c4420c50c026b8167  SPS_B_Bytedance_1.bit
 4c4930c353e2668f61079b8fed0c25da  SPS_C_Bytedance_1.bit
