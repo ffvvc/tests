@@ -127,7 +127,7 @@ class ConformanceRunner(TestRunner):
 
     def __ffmpeg_cmd(self, input_stream):
         fmt = "-f vvc" if self.args.fuzz else ""
-        return f"{self.args.ffmpeg_path} -strict -2 {fmt} -i {input_stream} -vsync 0 -noautoscale -an -map 0:v:0 -f md5 -"
+        return f"{self.args.ffmpeg_path} -strict -2 {fmt} -i {input_stream} -fps_mode passthrough -noautoscale -an -map 0:v:0 -f md5 -"
 
     @staticmethod
     def __returncode_err(returncode):
