@@ -81,18 +81,17 @@ def print_summary(summary, count):
     print("----------")
 
 
-def get_ref_md5(fn):
-    dir = dirname(fn)
+def get_ref_value(fn, filename):
     name = basename(fn)
-    checksums_path = os.path.join(dir, "md5.txt")
     try:
-        with open(checksums_path) as checksums_file:
-            checksums = checksums_file.readlines()
-        checksums = filter(lambda l: l.endswith("  " + name + "\n"), checksums)
-        checksum = next(checksums)
-        return checksum.split()[0]
-    except (FileNotFoundError, StopIteration):
-        return None
+        with open(join(dirname(fn), filename)) as refs:
+            for line in refs:
+                value, _, stream = line.rstrip().partition("  ")
+                if stream == name:
+                    return value
+    except FileNotFoundError:
+        pass
+    return None
 
 
 class ConformanceRunner(TestRunner):
@@ -126,8 +125,13 @@ class ConformanceRunner(TestRunner):
         parser.add_argument("--fuzz", action="store_true")
 
     def __ffmpeg_cmd(self, input_stream):
-        fmt = "-f vvc" if self.args.fuzz else ""
-        return f"{self.args.ffmpeg_path} -strict -2 {fmt} -i {input_stream} -fps_mode passthrough -noautoscale -an -map 0:v:0 -f md5 -"
+        if self.args.fuzz:
+            opts = "-f vvc"
+        else:
+            layer = get_ref_value(input_stream, "output_layers.txt")
+            opts = f"-output_layer {int(layer)}" if layer is not None else ""
+        return (f"{self.args.ffmpeg_path} -strict -2 {opts} -i {input_stream} "
+                "-fps_mode passthrough -noautoscale -an -map 0:v:0 -f md5 -")
 
     @staticmethod
     def __returncode_err(returncode):
@@ -145,7 +149,7 @@ class ConformanceRunner(TestRunner):
         print(basename(f), end="")
 
         if not self.args.fuzz:
-            refmd5 = get_ref_md5(f)
+            refmd5 = get_ref_value(f, "md5.txt")
             if not refmd5:
                 print(" has no ref md5")
                 return TestResult.SKIPPED
