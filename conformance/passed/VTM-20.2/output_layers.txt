@@ -1,0 +1,8 @@
+1  ILRPL_A_Huawei_3.bit
+1  OLS_A_Tencent_6.bit
+1  OLS_B_Tencent_6.bit
+2  OLS_C_Tencent_6.bit
+1  OPI_B_Nokia_4.bit
+1  VPS_A_INTEL_4.bit
+2  VPS_B_ERICSSON_2.bit
+1  VPS_C_ERICSSON_3.bit
